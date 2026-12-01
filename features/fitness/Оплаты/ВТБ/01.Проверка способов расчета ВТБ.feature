@@ -102,36 +102,46 @@
 			"""
 		И пауза 6
 	*Нажатие на кнопку "Настройки"
+		// "Настройки" - это DIV без ссылки, он только раскрывает подменю
 		И я выполняю код Javascript в странице браузера
 			"""
 				{
 				const s = document.querySelector('[data-test-id="desktop-navigation__settings-link"]');
-				if (!s) throw new Error('Нет ссылки "Настройки" (узкое окно или страница не прогрузилась). Ширина окна: ' + window.innerWidth + ', URL: ' + location.href);
-				// В узком окне меню скрыто и клик не срабатывает, поэтому переходим по адресу ссылки
-				const a = s.closest('a') || s.querySelector('a');
+				if (!s) throw new Error('Нет кнопки "Настройки". Ширина окна: ' + window.innerWidth + ', URL: ' + location.href);
+				['pointerdown', 'mousedown', 'pointerup', 'mouseup'].forEach(t => s.dispatchEvent(new MouseEvent(t, { bubbles: true })));
+				s.click();
+				}
+			"""
+		И пауза 2
+	*Нажатие на кнопку "Системные настройки"
+		И я выполняю код Javascript в странице браузера
+			"""
+				{
+				const n = document.querySelector('[data-test-id="desktop-navigation__settings-system-link"]');
+				if (!n) {
+					const ids = [...document.querySelectorAll('[data-test-id*="navigation"]')].map(e => e.getAttribute('data-test-id')).join('; ');
+					throw new Error('Нет ссылки "Системные настройки". URL: ' + location.href + '. Ширина окна: ' + window.innerWidth + '. Элементы меню: ' + ids);
+				}
+				const a = n.closest('a') || n.querySelector('a');
 				const href = a ? a.getAttribute('href') : null;
-				window.__vaSettingsInfo = 'тег ' + s.tagName + ', href ' + href + ', ширина окна ' + window.innerWidth;
 				if (href) {
 					history.pushState({}, '', href);
 					window.dispatchEvent(new PopStateEvent('popstate', { state: {} }));
 				} else {
-					s.click();
+					n.click();
 				}
 				}
 			"""
 		И пауза 3
-	*Нажатие на кнопку "Системные настройки"	
-//		И я выполняю код Javascript в странице браузера
-//			"""
-//				document.querySelector('[data-test-id="desktop-navigation__settings-system-link"]').click();
-//			"""		
-//		И пауза 2
 	*Нажатие на кнопку "Callback уведомления"
 		И я выполняю код Javascript в странице браузера
 			"""
 				{
 				const c = document.querySelector('[data-test-id="settings-navigation__links-callback-notifications"]');
-				if (!c) throw new Error('Нет ссылки "Callback уведомления". URL: ' + location.href + '. Ссылка "Настройки": ' + window.__vaSettingsInfo);
+				if (!c) {
+					const ids = [...document.querySelectorAll('[data-test-id*="settings"]')].map(e => e.getAttribute('data-test-id')).join('; ');
+					throw new Error('Нет ссылки "Callback уведомления". URL: ' + location.href + '. Элементы настроек: ' + ids);
+				}
 				const a = c.closest('a') || c.querySelector('a');
 				const href = a ? a.getAttribute('href') : null;
 				if (href) {
