@@ -101,75 +101,55 @@
 				document.querySelector('[data-test-id="login-form__submit-button"]').click();
 			"""
 		И пауза 6
-	*Нажатие на кнопку "Настройки"
-		// "Настройки" - это DIV без ссылки, он только раскрывает подменю
+	*Переход в "Настройки > Мерчант".
 		И я выполняю код Javascript в странице браузера
 			"""
 				{
-				const s = document.querySelector('[data-test-id="desktop-navigation__settings-link"]');
-				if (!s) throw new Error('Нет кнопки "Настройки". Ширина окна: ' + window.innerWidth + ', URL: ' + location.href);
-				['pointerdown', 'mousedown', 'pointerup', 'mouseup'].forEach(t => s.dispatchEvent(new MouseEvent(t, { bubbles: true })));
-				s.click();
-				}
-			"""
-		И пауза 2
-	*Нажатие на кнопку "Системные настройки"
-		И я выполняю код Javascript в странице браузера
-			"""
-				{
-				const n = document.querySelector('[data-test-id="desktop-navigation__settings-system-link"]');
-				if (!n) {
-					const ids = [...document.querySelectorAll('[data-test-id*="navigation"]')].map(e => e.getAttribute('data-test-id')).join('; ');
-					throw new Error('Нет ссылки "Системные настройки". URL: ' + location.href + '. Ширина окна: ' + window.innerWidth + '. Элементы меню: ' + ids);
-				}
-				const a = n.closest('a') || n.querySelector('a');
-				const href = a ? a.getAttribute('href') : null;
+				const m = document.querySelector('[data-test-id="desktop-navigation__settings-merchant-link"]');
+				if (!m) throw new Error('Нет ссылки "Настройки > Мерчант". URL: ' + location.href);
+				const href = m.getAttribute('href');
 				if (href) {
 					history.pushState({}, '', href);
 					window.dispatchEvent(new PopStateEvent('popstate', { state: {} }));
 				} else {
-					n.click();
+					m.click();
 				}
 				}
 			"""
 		И пауза 3
-	*Нажатие на кнопку "Callback уведомления"
+	*Переход на вкладку "Вебхуки".
 		И я выполняю код Javascript в странице браузера
 			"""
 				{
-				const c = document.querySelector('[data-test-id="settings-navigation__links-callback-notifications"]');
-				if (!c) {
-					const ids = [...document.querySelectorAll('[data-test-id*="settings"]')].map(e => e.getAttribute('data-test-id')).join('; ');
-					throw new Error('Нет ссылки "Callback уведомления". URL: ' + location.href + '. Элементы настроек: ' + ids);
-				}
-				const a = c.closest('a') || c.querySelector('a');
-				const href = a ? a.getAttribute('href') : null;
-				if (href) {
-					history.pushState({}, '', href);
-					window.dispatchEvent(new PopStateEvent('popstate', { state: {} }));
-				} else {
-					c.click();
-				}
+				const w = document.querySelector('[data-test-id="settings-navigation__links-merchant-webhooks"]');
+				if (!w) throw new Error('Нет вкладки "Вебхуки". URL: ' + location.href);
+				w.click();
 				}
 			"""
-		И пауза 2
-	*Ввод ссылки на callback
+		И пауза 3
+	*Ввод ссылки на callback в поле "URL вебхука".
 		И я выполняю код Javascript в странице браузера
 			"""
-				const el = document.querySelector('input[name="callbackUrl"]');
-				const setter = Object.getOwnPropertyDescriptor(
-					window.HTMLInputElement.prototype,
-					'value'
-				).set;
+				{
+				const el = document.querySelector('input[name="endpoints.0.value"]');
+				if (!el) throw new Error('Нет поля "URL вебхука". URL: ' + location.href);
+				const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
 				setter.call(el, "$URLCallback$");
 				el.dispatchEvent(new Event('input', { bubbles: true }));
 				el.dispatchEvent(new Event('change', { bubbles: true }));
+				}
 			"""
-	*Сохранение настроек callback.
+		И пауза 1
+	*Сохранение настроек вебхуков.
 		И я выполняю код Javascript в странице браузера
 			"""
-				document.querySelector('.panel__footer button[type="submit"]')?.click();
+				{
+				const b = document.querySelector('[data-test-id="callbacks__save"]');
+				if (!b) throw new Error('Нет кнопки "Сохранить" на вкладке "Вебхуки". URL: ' + location.href);
+				b.click();
+				}
 			"""
+		И пауза 3
 	*Закрытие браузера.
 		И я закрываю все вкладки браузера
 		И я выполняю код встроенного языка
