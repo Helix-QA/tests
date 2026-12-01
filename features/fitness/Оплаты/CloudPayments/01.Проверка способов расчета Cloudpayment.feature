@@ -179,7 +179,13 @@
 
 *Открытие браузера и оплата.
 	И я запускаю браузер
+	И Нужно сбросить браузер
 	И я открываю ссылку в браузере "$СсылкаНаОплату$"
+	
+//	И я активизирую вкладку браузера с заголовком "Заголовок"
+	
+
+
 //	И я выполняю код Javascript в странице браузера
 //		| function simulateInput(el, value) { el.focus(); el.value = value; el.dispatchEvent(new Event('input', {bubbles:true})); el.dispatchEvent(new Event('change', {bubbles:true})); } |
 //		| simulateInput(document.querySelector("input[autocomplete='cc-number']"), "4111 1111 1111 1111");                                                                                 |
@@ -199,6 +205,7 @@
 		| simulateInput(document.querySelector("input[autocomplete='cc-exp'], input[placeholder*='срок'], input[placeholder*='MM']"), "12/28"); |
 		| simulateInput(document.querySelector("input[autocomplete='cc-csc'], input[placeholder*='cvv'], input[placeholder*='код']"), "123");   |
 	
+	И пауза 3
 	И в странице браузера для элемента с именем класса "tui-space_bottom-3 pay-btn ng-star-inserted" я делаю клик
 	Если страница браузера содержит текст "Заказ оплачен с помощью карты" Тогда
 		Тогда я закрываю все вкладки браузера
