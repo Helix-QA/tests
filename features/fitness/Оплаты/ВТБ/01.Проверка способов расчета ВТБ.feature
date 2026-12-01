@@ -101,29 +101,25 @@
 				document.querySelector('[data-test-id="login-form__submit-button"]').click();
 			"""
 		И пауза 6
-	*Переход в "Настройки > Мерчант".
+	*Переход на страницу "Настройки > Мерчант > Вебхуки".
+		// Переходим по адресу страницы без перезагрузки: пункт "Мерчант" появляется только после раскрытия меню
 		И я выполняю код Javascript в странице браузера
 			"""
 				{
-				const m = document.querySelector('[data-test-id="desktop-navigation__settings-merchant-link"]');
-				if (!m) throw new Error('Нет ссылки "Настройки > Мерчант". URL: ' + location.href);
-				const href = m.getAttribute('href');
-				if (href) {
-					history.pushState({}, '', href);
-					window.dispatchEvent(new PopStateEvent('popstate', { state: {} }));
-				} else {
-					m.click();
-				}
+				history.pushState({}, '', '/mportal3/admin/settings/merchant/webhooks');
+				window.dispatchEvent(new PopStateEvent('popstate', { state: {} }));
 				}
 			"""
 		И пауза 3
-	*Переход на вкладку "Вебхуки".
+	*Переход на вкладку "Вебхуки", если она ещё не открыта.
 		И я выполняю код Javascript в странице браузера
 			"""
 				{
-				const w = document.querySelector('[data-test-id="settings-navigation__links-merchant-webhooks"]');
-				if (!w) throw new Error('Нет вкладки "Вебхуки". URL: ' + location.href);
-				w.click();
+				if (!document.querySelector('input[name="endpoints.0.value"]')) {
+					const w = document.querySelector('[data-test-id="settings-navigation__links-merchant-webhooks"]');
+					if (!w) throw new Error('Не открылась страница "Вебхуки". URL: ' + location.href);
+					w.click();
+				}
 				}
 			"""
 		И пауза 3
