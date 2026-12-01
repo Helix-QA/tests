@@ -107,7 +107,16 @@
 				{
 				const s = document.querySelector('[data-test-id="desktop-navigation__settings-link"]');
 				if (!s) throw new Error('Нет ссылки "Настройки" (узкое окно или страница не прогрузилась). Ширина окна: ' + window.innerWidth + ', URL: ' + location.href);
-				s.click();
+				// В узком окне меню скрыто и клик не срабатывает, поэтому переходим по адресу ссылки
+				const a = s.closest('a') || s.querySelector('a');
+				const href = a ? a.getAttribute('href') : null;
+				window.__vaSettingsInfo = 'тег ' + s.tagName + ', href ' + href + ', ширина окна ' + window.innerWidth;
+				if (href) {
+					history.pushState({}, '', href);
+					window.dispatchEvent(new PopStateEvent('popstate', { state: {} }));
+				} else {
+					s.click();
+				}
 				}
 			"""
 		И пауза 3
@@ -122,8 +131,15 @@
 			"""
 				{
 				const c = document.querySelector('[data-test-id="settings-navigation__links-callback-notifications"]');
-				if (!c) throw new Error('Нет ссылки "Callback уведомления". URL: ' + location.href);
-				c.click();
+				if (!c) throw new Error('Нет ссылки "Callback уведомления". URL: ' + location.href + '. Ссылка "Настройки": ' + window.__vaSettingsInfo);
+				const a = c.closest('a') || c.querySelector('a');
+				const href = a ? a.getAttribute('href') : null;
+				if (href) {
+					history.pushState({}, '', href);
+					window.dispatchEvent(new PopStateEvent('popstate', { state: {} }));
+				} else {
+					c.click();
+				}
 				}
 			"""
 		И пауза 2
