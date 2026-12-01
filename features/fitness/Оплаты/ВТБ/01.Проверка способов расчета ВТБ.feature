@@ -100,40 +100,52 @@
 			"""
 				document.querySelector('[data-test-id="login-form__submit-button"]').click();
 			"""
+		И пауза 6
+	*Переход на страницу "Настройки > Мерчант > Вебхуки".
+		// Переходим по адресу страницы без перезагрузки: пункт "Мерчант" появляется только после раскрытия меню
+		И я выполняю код Javascript в странице браузера
+			"""
+				{
+				history.pushState({}, '', '/mportal3/admin/settings/merchant/webhooks');
+				window.dispatchEvent(new PopStateEvent('popstate', { state: {} }));
+				}
+			"""
 		И пауза 3
-	*Нажатие на кнопку "Настройки"	
-		И я Выполняю код Javascript в странице браузера
-    		|'document.querySelector(\'[data-test-id="desktop-navigation__settings-link"]\').click();'|
-		И пауза 2
-	*Нажатие на кнопку "Системные настройки"	
-//		И я выполняю код Javascript в странице браузера
-//			"""
-//				document.querySelector('[data-test-id="desktop-navigation__settings-system-link"]').click();
-//			"""		
-//		И пауза 2
-	*Нажатие на кнопку "Callback уведомления"
+	*Переход на вкладку "Вебхуки", если она ещё не открыта.
 		И я выполняю код Javascript в странице браузера
 			"""
-				document.querySelector('[data-test-id="settings-navigation__links-callback-notifications"]').click();
+				{
+				if (!document.querySelector('input[name="endpoints.0.value"]')) {
+					const w = document.querySelector('[data-test-id="settings-navigation__links-merchant-webhooks"]');
+					if (!w) throw new Error('Не открылась страница "Вебхуки". URL: ' + location.href);
+					w.click();
+				}
+				}
 			"""
-		И пауза 2
-	*Ввод ссылки на callback
+		И пауза 3
+	*Ввод ссылки на callback в поле "URL вебхука".
 		И я выполняю код Javascript в странице браузера
 			"""
-				const el = document.querySelector('input[name="callbackUrl"]');
-				const setter = Object.getOwnPropertyDescriptor(
-					window.HTMLInputElement.prototype,
-					'value'
-				).set;
+				{
+				const el = document.querySelector('input[name="endpoints.0.value"]');
+				if (!el) throw new Error('Нет поля "URL вебхука". URL: ' + location.href);
+				const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
 				setter.call(el, "$URLCallback$");
 				el.dispatchEvent(new Event('input', { bubbles: true }));
 				el.dispatchEvent(new Event('change', { bubbles: true }));
+				}
 			"""
-	*Сохранение настроек callback.
+		И пауза 1
+	*Сохранение настроек вебхуков.
 		И я выполняю код Javascript в странице браузера
 			"""
-				document.querySelector('.panel__footer button[type="submit"]')?.click();
+				{
+				const b = document.querySelector('[data-test-id="callbacks__save"]');
+				if (!b) throw new Error('Нет кнопки "Сохранить" на вкладке "Вебхуки". URL: ' + location.href);
+				b.click();
+				}
 			"""
+		И пауза 3
 	*Закрытие браузера.
 		И я закрываю все вкладки браузера
 		И я выполняю код встроенного языка
