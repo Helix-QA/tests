@@ -100,11 +100,17 @@
 			"""
 				document.querySelector('[data-test-id="login-form__submit-button"]').click();
 			"""
+		И пауза 6
+	*Нажатие на кнопку "Настройки"
+		И я выполняю код Javascript в странице браузера
+			"""
+				{
+				const s = document.querySelector('[data-test-id="desktop-navigation__settings-link"]');
+				if (!s) throw new Error('Нет ссылки "Настройки" (узкое окно или страница не прогрузилась). Ширина окна: ' + window.innerWidth + ', URL: ' + location.href);
+				s.click();
+				}
+			"""
 		И пауза 3
-	*Нажатие на кнопку "Настройки"	
-		И я Выполняю код Javascript в странице браузера
-    		|'document.querySelector(\'[data-test-id="desktop-navigation__settings-link"]\').click();'|
-		И пауза 2
 	*Нажатие на кнопку "Системные настройки"	
 //		И я выполняю код Javascript в странице браузера
 //			"""
@@ -114,7 +120,11 @@
 	*Нажатие на кнопку "Callback уведомления"
 		И я выполняю код Javascript в странице браузера
 			"""
-				document.querySelector('[data-test-id="settings-navigation__links-callback-notifications"]').click();
+				{
+				const c = document.querySelector('[data-test-id="settings-navigation__links-callback-notifications"]');
+				if (!c) throw new Error('Нет ссылки "Callback уведомления". URL: ' + location.href);
+				c.click();
+				}
 			"""
 		И пауза 2
 	*Ввод ссылки на callback
