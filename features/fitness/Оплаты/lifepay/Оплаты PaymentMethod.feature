@@ -178,9 +178,10 @@
 		| '}*'                                                 |
 		| ']*'                                                 |
 		| '},*'                                                |
-		| '\"mode\": \"print\",*'                              |
+		| '\"mode\": \"print_email\",*'                        |
 		| '\"type\": \"payment\",*'                            |
 		| '\"source\": \"1С_cloud\",*'                         |
+		| '\"customer_phone\": \"+*\",*'                       |
 		| '\"cash_amount\": 25000,*'                           |
 		| '\"card_amount\": 0,*'                               |
 		| '\"prepayment_amount\": 0,*'                         |
