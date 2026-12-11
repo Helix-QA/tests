@@ -240,10 +240,23 @@
 	И я запоминаю значение поля с именем 'СсылкаНаОплату' как 'СсылкаНаОплату'	
 	И я запускаю браузер
 	И я открываю ссылку в браузере "$СсылкаНаОплату$"
-	# Кликаем на способ оплаты "Кошелёк"
-	И в странице браузера для элемента с именем класса "MuiTypography-root MuiTypography-bodyM css-1artrme" я делаю клик
-	# Кликаем на способ оплаты "Заплатить 1"
-	И в странице браузера для элемента с именем класса "MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedActive MuiButton-sizeLarge MuiButton-containedSizeLarge MuiButton-colorActive MuiButton-disableElevation MuiButton-fullWidth MuiButton-root MuiButton-contained MuiButton-containedActive MuiButton-sizeLarge MuiButton-containedSizeLarge MuiButton-colorActive MuiButton-disableElevation MuiButton-fullWidth css-127uj5a" я делаю клик
+	И пауза 5
+	# Кликаем на способ оплаты "ЮMoney - Ваш кошелёк" (ищем по тексту: классы на странице ЮKassa меняются при каждом обновлении)
+	И я выполняю код Javascript в странице браузера
+		"""
+			var el = Array.from(document.querySelectorAll('*')).find(e => e.children.length == 0 && e.textContent.includes('Ваш кошел'));
+			if (!el) throw new Error('На странице ЮKassa нет пункта "Ваш кошелёк"');
+			(el.closest('button, a, [role="button"]') || el).click();
+		"""
+	И пауза 3
+	# Кликаем на кнопку "Заплатить 1 ₽"
+	И я выполняю код Javascript в странице браузера
+		"""
+			var btn = Array.from(document.querySelectorAll('button, a')).find(e => e.textContent.trim().startsWith('Заплатить'));
+			if (!btn) throw new Error('На странице ЮKassa нет кнопки "Заплатить"');
+			btn.click();
+		"""
+	И пауза 3
 	И я закрываю все вкладки браузера
 	И я выполняю код встроенного языка
 		"""bsl
