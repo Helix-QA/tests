@@ -209,6 +209,8 @@
 			| simulateInput(document.querySelector("input[autocomplete='cc-exp'], input[placeholder*='срок'], input[placeholder*='MM']"), "12/28"); |
 			| simulateInput(document.querySelector("input[autocomplete='cc-csc'], input[placeholder*='cvv'], input[placeholder*='код']"), "123");   |
 		И пауза 3
+		Если страница браузера содержит текст "Заказ оплачен с помощью карты" Тогда
+			Тогда я прерываю цикл
 		И в странице браузера для элемента с именем класса "tui-space_bottom-3 pay-btn ng-star-inserted" я делаю клик
 		И пауза 3
 	Если страница браузера содержит текст "Заказ оплачен с помощью карты" Тогда
